@@ -92,14 +92,14 @@ classDiagram
     }
 
     class Fahrzeug {
-        #int x
-        #int y
-        #int speed
-        #int laenge
-        #int breite
-        #int wartetakte
-        #FahrzeugZustand zustand
-        #Richtung richtung
+        -int x
+        -int y
+        -int speed
+        -int laenge
+        -int breite
+        -int wartetakte
+        -FahrzeugZustand zustand
+        -Richtung richtung
         +Vorne() int
         +Hinten() int
         +Turn(_ampel, _haltelinie, _vordermann) void

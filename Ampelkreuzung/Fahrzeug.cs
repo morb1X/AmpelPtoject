@@ -16,15 +16,15 @@ namespace Ampelkreuzung
 
     public class Fahrzeug
     {
-        protected int x;
-        protected int y;
-        protected int speed;
-        protected int laenge;
-        protected int breite;
-        protected int wartetakte;
-        protected FahrzeugZustand zustand;
-        protected Richtung richtung;
-        protected Color farbe;
+        private int x;
+        private int y;
+        private int speed;
+        private int laenge;
+        private int breite;
+        private int wartetakte;
+        private FahrzeugZustand zustand;
+        private Richtung richtung;
+        private Color farbe;
 
         private const int MindestAbstand = 10;
 
@@ -114,7 +114,7 @@ namespace Ampelkreuzung
             }
         }
 
-        public virtual void Draw(Bitmap _bitmap)
+        public void Draw(Bitmap _bitmap)
         {
             using (Graphics g = Graphics.FromImage(_bitmap))
             using (SolidBrush koerperBrush = new SolidBrush(farbe))
