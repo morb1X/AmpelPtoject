@@ -117,40 +117,18 @@ namespace Ampelkreuzung
         public void Draw(Bitmap _bitmap)
         {
             using (Graphics g = Graphics.FromImage(_bitmap))
-            using (SolidBrush koerperBrush = new SolidBrush(farbe))
-            using (SolidBrush scheibeBrush = new SolidBrush(Color.LightSkyBlue))
-            using (SolidBrush bremslichtBrush = new SolidBrush(Color.Red))
-            using (Pen rahmenPen = new Pen(Color.Black, 1))
+            using (SolidBrush brush = new SolidBrush(farbe))
+            using (Pen pen = new Pen(Color.Black, 1))
             {
                 if (richtung == Richtung.Ost)
                 {
-                    g.FillRectangle(koerperBrush, x, y, laenge, breite);
-                    g.DrawRectangle(rahmenPen, x, y, laenge, breite);
-
-                    // Windschutzscheibe vorne (rechts)
-                    g.FillRectangle(scheibeBrush, x + laenge - 12, y + 3, 7, breite - 6);
-
-                    // Bremslichter hinten (links), wenn das Fahrzeug wartet
-                    if (zustand == FahrzeugZustand.Wartet)
-                    {
-                        g.FillRectangle(bremslichtBrush, x, y + 2, 3, 5);
-                        g.FillRectangle(bremslichtBrush, x, y + breite - 7, 3, 5);
-                    }
+                    g.FillRectangle(brush, x, y, laenge, breite);
+                    g.DrawRectangle(pen, x, y, laenge, breite);
                 }
                 else
                 {
-                    g.FillRectangle(koerperBrush, x, y, breite, laenge);
-                    g.DrawRectangle(rahmenPen, x, y, breite, laenge);
-
-                    // Windschutzscheibe vorne (unten)
-                    g.FillRectangle(scheibeBrush, x + 3, y + laenge - 12, breite - 6, 7);
-
-                    // Bremslichter hinten (oben), wenn das Fahrzeug wartet
-                    if (zustand == FahrzeugZustand.Wartet)
-                    {
-                        g.FillRectangle(bremslichtBrush, x + 2, y, 5, 3);
-                        g.FillRectangle(bremslichtBrush, x + breite - 7, y, 5, 3);
-                    }
+                    g.FillRectangle(brush, x, y, breite, laenge);
+                    g.DrawRectangle(pen, x, y, breite, laenge);
                 }
             }
         }

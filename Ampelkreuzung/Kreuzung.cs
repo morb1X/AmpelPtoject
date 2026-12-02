@@ -34,12 +34,10 @@ namespace Ampelkreuzung
 
         private readonly Color[] fahrzeugFarben =
         {
-            Color.SteelBlue,
-            Color.Crimson,
-            Color.DarkOrange,
-            Color.MediumSeaGreen,
-            Color.SlateBlue,
-            Color.Goldenrod
+            Color.Blue,
+            Color.Red,
+            Color.Yellow,
+            Color.Green
         };
 
         public Kreuzung()
