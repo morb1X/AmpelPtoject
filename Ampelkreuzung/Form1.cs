@@ -49,11 +49,8 @@ namespace Ampelkreuzung
 
         private void AktualisiereStatus()
         {
-            string tasterText = kreuzung.Steuerung.HatAnforderung() ? "Angefordert" : "Aus";
-            lbl_status.ForeColor = SystemColors.ControlText;
-            lbl_status.Text = "Phase: " + kreuzung.Steuerung.GetSchaltphase()
-                + "  |  Taster: " + tasterText
-                + "  |  Fahrzeuge: " + kreuzung.GetAnzahlFahrzeuge();
+            lbl_status.Text = kreuzung.Steuerung.GetSchaltphase()
+                + " | Fahrzeuge: " + kreuzung.GetAnzahlFahrzeuge();
         }
 
         private void pbx_malbereich_Paint(object? sender, PaintEventArgs e)

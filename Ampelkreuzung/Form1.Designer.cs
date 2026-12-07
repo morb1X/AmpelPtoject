@@ -40,7 +40,7 @@ namespace Ampelkreuzung
 
             // pbx_malbereich
             pbx_malbereich.BorderStyle = BorderStyle.FixedSingle;
-            pbx_malbereich.Location = new Point(12, 12);
+            pbx_malbereich.Location = new Point(15, 12);
             pbx_malbereich.Name = "pbx_malbereich";
             pbx_malbereich.Size = new Size(800, 500);
             pbx_malbereich.TabIndex = 0;
@@ -48,23 +48,21 @@ namespace Ampelkreuzung
             pbx_malbereich.Paint += pbx_malbereich_Paint;
 
             // btn_taster
-            btn_taster.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btn_taster.Location = new Point(12, 522);
+            btn_taster.Location = new Point(15, 524);
             btn_taster.Name = "btn_taster";
-            btn_taster.Size = new Size(170, 32);
+            btn_taster.Size = new Size(105, 28);
             btn_taster.TabIndex = 1;
-            btn_taster.Text = "Fußgänger-Taster";
+            btn_taster.Text = "Taster";
             btn_taster.UseVisualStyleBackColor = true;
             btn_taster.Click += btn_taster_Click;
 
             // lbl_status
             lbl_status.AutoSize = true;
-            lbl_status.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
-            lbl_status.Location = new Point(196, 529);
+            lbl_status.Location = new Point(138, 531);
             lbl_status.Name = "lbl_status";
-            lbl_status.Size = new Size(50, 19);
+            lbl_status.Size = new Size(45, 15);
             lbl_status.TabIndex = 2;
-            lbl_status.Text = "Status";
+            lbl_status.Text = "status";
 
             // tmr_game
             tmr_game.Enabled = true;
@@ -74,15 +72,12 @@ namespace Ampelkreuzung
             // Form1
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(824, 566);
+            ClientSize = new Size(832, 568);
             Controls.Add(lbl_status);
             Controls.Add(btn_taster);
             Controls.Add(pbx_malbereich);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
-            MaximizeBox = false;
             Name = "Form1";
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "Ampelkreuzung Bahnhofstraße / Schulweg";
+            Text = "Ampelkreuzung";
             ((ISupportInitialize)pbx_malbereich).EndInit();
             ResumeLayout(false);
             PerformLayout();

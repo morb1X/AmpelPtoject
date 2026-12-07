@@ -137,57 +137,24 @@ namespace Ampelkreuzung
         {
             using (Graphics g = Graphics.FromImage(_bitmap))
             {
-                // Hintergrund (Wiese)
-                g.Clear(Color.FromArgb(198, 226, 178));
+                // Hintergrund
+                g.Clear(Color.White);
 
-                // Strassen (Asphalt)
-                using (SolidBrush asphaltBrush = new SolidBrush(Color.FromArgb(75, 75, 80)))
+                // Strassen
+                g.FillRectangle(Brushes.Gray, 0, StrasseOstY, BildBreite, StrasseBreite);
+                g.FillRectangle(Brushes.Gray, StrasseSuedX, 0, StrasseBreite, BildHoehe);
+
+                // Zebrastreifen
+                for (int sy = StrasseOstY + 5; sy < StrasseOstY + StrasseBreite - 5; sy += 12)
                 {
-                    // Bahnhofstrasse: y von 200 bis 260
-                    g.FillRectangle(asphaltBrush, 0, StrasseOstY, BildBreite, StrasseBreite);
-                    // Schulweg: x von 360 bis 420
-                    g.FillRectangle(asphaltBrush, StrasseSuedX, 0, StrasseBreite, BildHoehe);
-                }
-
-                // Strassenraender
-                using (Pen randPen = new Pen(Color.FromArgb(140, 140, 140), 2))
-                {
-                    g.DrawLine(randPen, 0, StrasseOstY, StrasseSuedX, StrasseOstY);
-                    g.DrawLine(randPen, StrasseSuedX + StrasseBreite, StrasseOstY, BildBreite, StrasseOstY);
-                    g.DrawLine(randPen, 0, StrasseOstY + StrasseBreite, StrasseSuedX, StrasseOstY + StrasseBreite);
-                    g.DrawLine(randPen, StrasseSuedX + StrasseBreite, StrasseOstY + StrasseBreite, BildBreite, StrasseOstY + StrasseBreite);
-
-                    g.DrawLine(randPen, StrasseSuedX, 0, StrasseSuedX, StrasseOstY);
-                    g.DrawLine(randPen, StrasseSuedX, StrasseOstY + StrasseBreite, StrasseSuedX, BildHoehe);
-                    g.DrawLine(randPen, StrasseSuedX + StrasseBreite, 0, StrasseSuedX + StrasseBreite, StrasseOstY);
-                    g.DrawLine(randPen, StrasseSuedX + StrasseBreite, StrasseOstY + StrasseBreite, StrasseSuedX + StrasseBreite, BildHoehe);
-                }
-
-                // Zebrastreifen auf der Bahnhofstrasse (zwischen Haltelinie x=290 und Schulweg x=360)
-                using (SolidBrush weissBrush = new SolidBrush(Color.White))
-                {
-                    for (int sy = StrasseOstY + 5; sy < StrasseOstY + StrasseBreite - 5; sy += 12)
-                    {
-                        g.FillRectangle(weissBrush, 304, sy, 42, 6);
-                    }
+                    g.FillRectangle(Brushes.White, 305, sy, 40, 5);
                 }
 
                 // Haltelinien
-                using (Pen halteliniePen = new Pen(Color.White, 4))
+                using (Pen halteliniePen = new Pen(Color.White, 3))
                 {
-                    // Bahnhofstrasse: x = 290
-                    g.DrawLine(halteliniePen, HaltelinieOst, StrasseOstY + 2, HaltelinieOst, StrasseOstY + StrasseBreite - 2);
-                    // Schulweg: y = 190
-                    g.DrawLine(halteliniePen, StrasseSuedX + 2, HaltelinieSued, StrasseSuedX + StrasseBreite - 2, HaltelinieSued);
-                }
-
-                // Beschriftung der Strassen und Ampeln
-                using (Font font = new Font("Segoe UI", 9, FontStyle.Bold))
-                using (SolidBrush textBrush = new SolidBrush(Color.FromArgb(40, 50, 40)))
-                {
-                    g.DrawString("Bahnhofstraße →", font, textBrush, 16, 178);
-                    g.DrawString("Schulweg ↓", font, textBrush, 430, 16);
-                    g.DrawString("Fußgänger", font, textBrush, 294, 322);
+                    g.DrawLine(halteliniePen, HaltelinieOst, StrasseOstY, HaltelinieOst, StrasseOstY + StrasseBreite);
+                    g.DrawLine(halteliniePen, StrasseSuedX, HaltelinieSued, StrasseSuedX + StrasseBreite, HaltelinieSued);
                 }
             }
 

@@ -44,43 +44,26 @@ namespace Ampelkreuzung
         {
             using (Graphics g = Graphics.FromImage(_bitmap))
             {
-                int breite = 26;
-                int lampeGroesse = 16;
+                int breite = 24;
+                int lampeGroesse = 14;
                 int abstand = 5;
-                int hoehe = istFussgaenger ? 48 : 70;
+                int hoehe = istFussgaenger ? 44 : 64;
 
-                // Gehaeuse der Ampel
-                using (SolidBrush gehaeuseBrush = new SolidBrush(Color.FromArgb(40, 40, 40)))
-                using (Pen rahmenPen = new Pen(Color.Black, 2))
-                {
-                    g.FillRectangle(gehaeuseBrush, x, y, breite, hoehe);
-                    g.DrawRectangle(rahmenPen, x, y, breite, hoehe);
-                }
+                g.FillRectangle(Brushes.Black, x, y, breite, hoehe);
 
-                // Farben fuer aktive und inaktive Lampen
-                Color rotFarbe = (phase == Phase.Rot || phase == Phase.RotGelb)
-                    ? Color.Red
-                    : Color.FromArgb(70, 20, 20);
+                Color rotFarbe = (phase == Phase.Rot || phase == Phase.RotGelb) ? Color.Red : Color.DarkGray;
+                Color gelbFarbe = (phase == Phase.Gelb || phase == Phase.RotGelb) ? Color.Yellow : Color.DarkGray;
+                Color gruenFarbe = (phase == Phase.Gruen) ? Color.Green : Color.DarkGray;
 
-                Color gelbFarbe = (phase == Phase.Gelb || phase == Phase.RotGelb)
-                    ? Color.Gold
-                    : Color.FromArgb(75, 65, 20);
-
-                Color gruenFarbe = (phase == Phase.Gruen)
-                    ? Color.LimeGreen
-                    : Color.FromArgb(20, 65, 20);
-
-                int lampeX = x + (breite - lampeGroesse) / 2;
+                int lampeX = x + 5;
 
                 if (istFussgaenger)
                 {
-                    // Fussgaengerampel: nur Rot und Gruen
                     ZeichneLampe(g, lampeX, y + abstand, lampeGroesse, rotFarbe);
                     ZeichneLampe(g, lampeX, y + abstand + lampeGroesse + abstand, lampeGroesse, gruenFarbe);
                 }
                 else
                 {
-                    // Fahrzeugampel: Rot, Gelb und Gruen
                     ZeichneLampe(g, lampeX, y + abstand, lampeGroesse, rotFarbe);
                     ZeichneLampe(g, lampeX, y + abstand + lampeGroesse + abstand, lampeGroesse, gelbFarbe);
                     ZeichneLampe(g, lampeX, y + abstand + 2 * (lampeGroesse + abstand), lampeGroesse, gruenFarbe);
