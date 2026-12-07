@@ -8,42 +8,36 @@ namespace Ampelkreuzung
         Wartet
     }
 
-    public enum Richtung
-    {
-        Ost,
-        Sued
-    }
-
     public class Fahrzeug
     {
-        private int x;
-        private int y;
-        private int speed;
-        private int laenge;
-        private int breite;
-        private int wartetakte;
-        private FahrzeugZustand zustand;
-        private Richtung richtung;
-        private Color farbe;
+        protected int x;
+        protected int y;
+        protected bool horizontal;
+        protected int speed;
+        protected int laenge;
+        protected int breite;
+        protected int wartetakte;
+        protected FahrzeugZustand zustand;
+        protected Color farbe;
 
         private const int MindestAbstand = 10;
 
-        public Fahrzeug(int _x, int _y, int _speed, int _laenge, Richtung _richtung, Color _farbe)
+        public Fahrzeug(int _x, int _y, bool _horizontal, int _speed, int _laenge, Color _farbe)
         {
             x = _x;
             y = _y;
+            horizontal = _horizontal;
             speed = _speed;
             laenge = _laenge;
             breite = 24;
             wartetakte = 0;
             zustand = FahrzeugZustand.Faehrt;
-            richtung = _richtung;
             farbe = _farbe;
         }
 
         public int Vorne()
         {
-            if (richtung == Richtung.Ost)
+            if (horizontal)
             {
                 return x + laenge;
             }
@@ -52,7 +46,7 @@ namespace Ampelkreuzung
 
         public int Hinten()
         {
-            if (richtung == Richtung.Ost)
+            if (horizontal)
             {
                 return x;
             }
@@ -71,7 +65,7 @@ namespace Ampelkreuzung
 
         public bool IstAusserhalb(int _breite, int _hoehe)
         {
-            if (richtung == Richtung.Ost)
+            if (horizontal)
             {
                 return x > _breite;
             }
@@ -83,13 +77,11 @@ namespace Ampelkreuzung
             bool mussHalten = false;
             int vorne = Vorne();
 
-            // 1. Vor der Haltelinie halten, wenn der naechste Schritt drueber geht und die Ampel nicht Gruen ist
             if (vorne <= _haltelinie && vorne + speed > _haltelinie && !_ampel.IstGruen())
             {
                 mussHalten = true;
             }
 
-            // 2. Mindestens 10 Pixel Abstand zum Vordermann einhalten
             if (_vordermann != null && _vordermann.Hinten() - (vorne + speed) < MindestAbstand)
             {
                 mussHalten = true;
@@ -103,7 +95,7 @@ namespace Ampelkreuzung
             else
             {
                 zustand = FahrzeugZustand.Faehrt;
-                if (richtung == Richtung.Ost)
+                if (horizontal)
                 {
                     x += speed;
                 }
@@ -114,21 +106,18 @@ namespace Ampelkreuzung
             }
         }
 
-        public void Draw(Bitmap _bitmap)
+        public virtual void Draw(Bitmap _bitmap)
         {
             using (Graphics g = Graphics.FromImage(_bitmap))
             using (SolidBrush brush = new SolidBrush(farbe))
-            using (Pen pen = new Pen(Color.Black, 1))
             {
-                if (richtung == Richtung.Ost)
+                if (horizontal)
                 {
                     g.FillRectangle(brush, x, y, laenge, breite);
-                    g.DrawRectangle(pen, x, y, laenge, breite);
                 }
                 else
                 {
                     g.FillRectangle(brush, x, y, breite, laenge);
-                    g.DrawRectangle(pen, x, y, breite, laenge);
                 }
             }
         }

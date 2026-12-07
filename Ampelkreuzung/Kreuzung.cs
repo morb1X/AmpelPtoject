@@ -27,18 +27,9 @@ namespace Ampelkreuzung
         private const int HaltelinieSued = 190;
 
         // Fahrzeug-Standardwerte
-        private const int StartPosition = -70;
-        private const int FahrzeugLaenge = 45;
-        private const int FahrzeugSpeed = 5;
+        private const int StartPosition = -75;
+        private const int MaxFahrzeugLaenge = 65;
         private const int MinAbstand = 10;
-
-        private readonly Color[] fahrzeugFarben =
-        {
-            Color.Blue,
-            Color.Red,
-            Color.Yellow,
-            Color.Green
-        };
 
         public Kreuzung()
         {
@@ -75,8 +66,8 @@ namespace Ampelkreuzung
             steuerung.Turn();
 
             // 2. Zufaellig neue Fahrzeuge erzeugen (2 % Wahrscheinlichkeit je Takt und Spur)
-            VersucheNeuesFahrzeug(bahnhofstrasse, Richtung.Ost);
-            VersucheNeuesFahrzeug(schulweg, Richtung.Sued);
+            VersucheNeuesFahrzeug(bahnhofstrasse, true);
+            VersucheNeuesFahrzeug(schulweg, false);
 
             // 3. Alle Fahrzeuge beider Spuren bewegen
             BewegeSpur(bahnhofstrasse, steuerung.HauptAmpel, HaltelinieOst);
@@ -87,23 +78,30 @@ namespace Ampelkreuzung
             EntferneAusserhalb(schulweg);
         }
 
-        private void VersucheNeuesFahrzeug(List<Fahrzeug> _liste, Richtung _richtung)
+        private void VersucheNeuesFahrzeug(List<Fahrzeug> _liste, bool _horizontal)
         {
             if (zufall.Next(100) < 2)
             {
                 bool platzFrei = (_liste.Count == 0) ||
-                    (_liste[_liste.Count - 1].Hinten() >= StartPosition + FahrzeugLaenge + MinAbstand);
+                    (_liste[_liste.Count - 1].Hinten() >= StartPosition + MaxFahrzeugLaenge + MinAbstand);
 
                 if (platzFrei)
                 {
-                    Color farbe = fahrzeugFarben[zufall.Next(fahrzeugFarben.Length)];
-                    if (_richtung == Richtung.Ost)
+                    int x = _horizontal ? StartPosition : SpurSuedX;
+                    int y = _horizontal ? SpurOstY : StartPosition;
+
+                    int typ = zufall.Next(10);
+                    if (typ < 6)
                     {
-                        _liste.Add(new Fahrzeug(StartPosition, SpurOstY, FahrzeugSpeed, FahrzeugLaenge, Richtung.Ost, farbe));
+                        _liste.Add(new Auto(x, y, _horizontal));
+                    }
+                    else if (typ < 8)
+                    {
+                        _liste.Add(new Bus(x, y, _horizontal));
                     }
                     else
                     {
-                        _liste.Add(new Fahrzeug(SpurSuedX, StartPosition, FahrzeugSpeed, FahrzeugLaenge, Richtung.Sued, farbe));
+                        _liste.Add(new Fahrrad(x, y, _horizontal));
                     }
                 }
             }
@@ -137,25 +135,18 @@ namespace Ampelkreuzung
         {
             using (Graphics g = Graphics.FromImage(_bitmap))
             {
-                // Hintergrund
-                g.Clear(Color.White);
+                g.Clear(Color.LightGray);
 
-                // Strassen
-                g.FillRectangle(Brushes.Gray, 0, StrasseOstY, BildBreite, StrasseBreite);
-                g.FillRectangle(Brushes.Gray, StrasseSuedX, 0, StrasseBreite, BildHoehe);
+                g.FillRectangle(Brushes.DimGray, 0, StrasseOstY, BildBreite, StrasseBreite);
+                g.FillRectangle(Brushes.DimGray, StrasseSuedX, 0, StrasseBreite, BildHoehe);
 
-                // Zebrastreifen
-                for (int sy = StrasseOstY + 5; sy < StrasseOstY + StrasseBreite - 5; sy += 12)
+                for (int sy = StrasseOstY + 6; sy < StrasseOstY + StrasseBreite - 6; sy += 12)
                 {
-                    g.FillRectangle(Brushes.White, 305, sy, 40, 5);
+                    g.FillRectangle(Brushes.White, 305, sy, 38, 4);
                 }
 
-                // Haltelinien
-                using (Pen halteliniePen = new Pen(Color.White, 3))
-                {
-                    g.DrawLine(halteliniePen, HaltelinieOst, StrasseOstY, HaltelinieOst, StrasseOstY + StrasseBreite);
-                    g.DrawLine(halteliniePen, StrasseSuedX, HaltelinieSued, StrasseSuedX + StrasseBreite, HaltelinieSued);
-                }
+                g.FillRectangle(Brushes.White, HaltelinieOst - 2, StrasseOstY, 3, StrasseBreite);
+                g.FillRectangle(Brushes.White, StrasseSuedX, HaltelinieSued - 2, StrasseBreite, 3);
             }
 
             // Fahrzeuge zeichnen
